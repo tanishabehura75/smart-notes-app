@@ -1,0 +1,208 @@
+/* Reset + base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* App container */
+.container {
+    background: #ffffff;
+    margin-top: 60px;
+    padding: 30px;
+    width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Form */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #6c63ff;
+}
+
+/* Buttons */
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #6c63ff;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Notes section */
+h2 {
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* Notes list */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Delete button */
+li form button {
+    background: #ff4d4d;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+li form button:hover {
+    background: #e04343;
+}
+/* Header layout */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Dark mode base */
+body.dark {
+    background: linear-gradient(135deg, #1e1e2f, #121212);
+}
+
+/* Dark container */
+body.dark .container {
+    background: #1f1f1f;
+    color: #f1f1f1;
+}
+
+/* Dark inputs */
+body.dark input[type="text"] {
+    background: #2b2b2b;
+    color: #ffffff;
+    border-color: #444;
+}
+
+/* Dark note cards */
+body.dark li {
+    background: #2a2a2a;
+}
+
+/* Dark headings */
+body.dark h1,
+body.dark h2 {
+    color: #ffffff;
+}
+
+/* Dark buttons */
+body.dark button {
+    background: #8b5cf6;
+}
+/* 📱 Mobile Responsiveness */
+@media (max-width: 600px) {
+
+    body {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    /* Stack form items vertically */
+    form {
+        flex-direction: column;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    /* Notes list */
+    li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    li div {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+
+    li button {
+        flex: 1;
+    }
+
+    /* Header spacing */
+    .header {
+        gap: 10px;
+    }
+}

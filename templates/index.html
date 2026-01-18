@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Notes App</title>
+
+    <!-- Flask-safe CSS link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER WITH DARK MODE TOGGLE -->
+        <div class="header">
+            <h1>📝 Smart Notes App</h1>
+            <button id="toggle-theme">🌙</button>
+        </div>
+
+        <!-- ADD NOTE FORM -->
+        <form method="POST">
+            <input
+                type="text"
+                name="note"
+                placeholder="Write your note here"
+                required
+            >
+            <button type="submit">Add Note</button>
+        </form>
+
+        <h2>Your Notes</h2>
+
+        <!-- NOTES LIST -->
+        <ul>
+            {% for note in notes %}
+                <li>
+                    <span>{{ note.content }}</span>
+
+                    <div>
+                        <!-- EDIT BUTTON -->
+                        <a href="/edit/{{ note.id }}">
+                            <button type="button">✏️</button>
+                        </a>
+
+                        <!-- DELETE BUTTON -->
+                        <form
+                            method="POST"
+                            action="/delete/{{ note.id }}"
+                            style="display:inline;"
+                        >
+                            <button type="submit">❌</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <!-- DARK MODE SCRIPT -->
+    <script>
+        const toggleBtn = document.getElementById("toggle-theme");
+        const body = document.body;
+
+        // Load saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark");
+            toggleBtn.textContent = "☀️";
+        }
+
+        toggleBtn.addEventListener("click", () => {
+            body.classList.toggle("dark");
+
+            if (body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                toggleBtn.textContent = "☀️";
+            } else {
+                localStorage.setItem("theme", "light");
+                toggleBtn.textContent = "🌙";
+            }
+        });
+    </script>
+
+</body>
+</html>

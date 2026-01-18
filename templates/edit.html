@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Note</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Edit Note ✏️</h1>
+
+    <form method="POST">
+        <input
+            type="text"
+            name="updated_note"
+            value="{{ note.content }}"
+            required
+        >
+        <button type="submit">Save</button>
+    </form>
+
+    <br>
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>
